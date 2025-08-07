@@ -1,0 +1,84 @@
+table DIMENSION_TIPO_VUELO_AEROPUERTOS
+	lineageTag: 3b6d0620-1f6f-4879-b360-43638fb72334
+
+	measure TOTAL_PASAJERO_POR_VUELO = SUM(DIMENSION_TIPO_VUELO_AEROPUERTOS[TOTAL PASAJEROS])
+		formatString: 0
+		lineageTag: 6987522d-69bf-4657-89d3-dccfacb70886
+
+	column AÑO
+		dataType: int64
+		formatString: 0
+		lineageTag: b33c1432-817c-4450-9ac8-573aa0a79e3e
+		summarizeBy: sum
+		sourceColumn: AÑO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: int64
+		formatString: 0
+		lineageTag: c8813a75-18c6-4acb-b565-04836722caf9
+		summarizeBy: sum
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ENTIDAD PRESTADORA'
+		dataType: string
+		lineageTag: 66cf2d13-a34a-451d-9fe5-533a12a2f864
+		summarizeBy: none
+		sourceColumn: ENTIDAD PRESTADORA
+
+		annotation SummarizationSetBy = Automatic
+
+	column AEROPUERTO
+		dataType: string
+		lineageTag: c8f2ac56-8125-4e90-a5e2-a1ed5d877c58
+		summarizeBy: none
+		sourceColumn: AEROPUERTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO VUELO'
+		dataType: string
+		lineageTag: 4cde5f8b-88eb-4ce3-bab7-56c2c374f96e
+		summarizeBy: none
+		sourceColumn: TIPO VUELO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TOTAL PASAJEROS'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a8e93da-8484-48a8-b023-fc4c205d37c2
+		summarizeBy: sum
+		sourceColumn: TOTAL PASAJEROS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID AERODROMO'
+		dataType: int64
+		formatString: 0
+		lineageTag: cd82bbc3-f9ca-4208-98c6-194ee84558a6
+		summarizeBy: none
+		sourceColumn: ID AERODROMO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIMENSION_TIPO_VUELO_AEROPUERTOS = m
+		mode: import
+		source =
+				let
+				    Origen = Table.Combine({#"TIPO VUELO AAP, ADP", #"TIPO DE VUELO LAP"}),
+				    #"Columna condicional agregada" = Table.AddColumn(Origen, "ID AERODROMO", each if Text.Contains([AEROPUERTO], "CARLOS MARTINEZ") then 112 else if Text.Contains([AEROPUERTO], "VICTOR MONTES") then 106 else if Text.Contains([AEROPUERTO], "CARLOS CIRIANI") then 105 else if Text.Contains([AEROPUERTO], "DAVID ARMANDO") then 89 else if Text.Contains([AEROPUERTO], "PISCO") then 82 else if Text.Contains([AEROPUERTO], "INCA MANCO") then 48 else if Text.Contains([AEROPUERTO], "JORGE CHAVEZ") then 46 else if Text.Contains([AEROPUERTO], "FRANCISCO SECADA") then 42 else if Text.Contains([AEROPUERTO], "ALEJANDRO VELAZCO") then 25 else if Text.Contains([AEROPUERTO], "JOSE ABELARDO") then 18 else if Text.Contains([AEROPUERTO], "ALFREDO RODR") then 4 else null),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columna condicional agregada",{{"ID AERODROMO", Int64.Type}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado",null,0,Replacer.ReplaceValue,{"ID AERODROMO"}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Valor reemplazado",{{"ID AERODROMO", Int64.Type}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado1", each ([AEROPUERTO] = "AEROPUERTO INTERNACIONAL CORONEL FAP CARLOS CIRIANI SANTA ROSA" or [AEROPUERTO] = "AEROPUERTO INTERNACIONAL DE PUERTO MALDONADO" or [AEROPUERTO] = "AEROPUERTO INTERNACIONAL INCA MANCO CÁPAC" or [AEROPUERTO] = "AEROPUERTO INTERNACIONAL RODRIGUEZ BALLÓN"))
+				in
+				    #"Filas filtradas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

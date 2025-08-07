@@ -1,0 +1,31 @@
+relationship AutoDetected_ce392da3-f81d-424c-a36d-f9321fca4aaf
+	fromColumn: DIMENSION_CARGA_AEROPUERTOS.'ID AERODROMO'
+	toColumn: ANALISIS.ID_AERODROMO
+
+relationship AutoDetected_6d8b2d8e-0890-48bf-876c-17d0de30591b
+	fromColumn: DIMENSION_TIPO_VUELO_AEROPUERTOS.'ID AERODROMO'
+	toColumn: ANALISIS.ID_AERODROMO
+
+relationship AutoDetected_e690bfaa-c52a-43da-abea-6bd516f324fa
+	fromColumn: DIMENSION_TIPO_PASAJERO_AEROPUERTOS.'ID AERODROMO'
+	toColumn: ANALISIS.ID_AERODROMO
+
+relationship 66d31d2f-ad5a-9aea-16e0-150cf91455dd
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: DIMENSION_CARGA_AEROPUERTOS.'ID AERODROMO'
+	toColumn: DIMENSION_TIPO_PASAJERO_AEROPUERTOS.'ID AERODROMO'
+
+relationship 6a296bb3-6bfb-1592-6386-b499ec82e70d
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: DIMENSION_TIPO_PASAJERO_AEROPUERTOS.'ID AERODROMO'
+	toColumn: DIMENSION_TIPO_VUELO_AEROPUERTOS.'ID AERODROMO'
+
+relationship f511fda3-5b94-8f8c-99fe-0f8e1d8d5b4f
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: DIMENSION_CARGA_AEROPUERTOS.'ID AERODROMO'
+	toColumn: DIMENSION_TIPO_VUELO_AEROPUERTOS.'ID AERODROMO'
+

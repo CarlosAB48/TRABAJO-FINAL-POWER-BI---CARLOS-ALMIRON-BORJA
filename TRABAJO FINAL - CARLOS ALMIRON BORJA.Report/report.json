@@ -1,0 +1,178 @@
+{
+  "config": "{\"version\":\"5.59\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU10\",\"type\":2,\"version\":\"5.59\"}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"linguisticSchemaSyncVersion\":2,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true,\"useEnhancedTooltips\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}],\"outspacePane\":[{\"properties\":{\"expanded\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "pods": [
+    {
+      "boundSection": "da06125bb20bcecc823e",
+      "config": "{}",
+      "name": "dd56b583da3fa43f0544"
+    }
+  ],
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU10",
+            "path": "BaseThemes/CY24SU10.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{\"objects\":{\"outspace\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}]}}",
+      "displayName": "DASHBOARD AEROPUERTOS INTERNACIONALES FLUJO DE CARGA",
+      "displayOption": 2,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "0f069e1cdbe50d585730",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"5990bb0628509a0e86de\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":1280,\"height\":114.56790123456791,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"FLUJO DE CARGA NACIONAL O INTERNACIONAL EN AEROPUERTOS INTERNACIONALES\",\"textStyle\":{\"fontWeight\":\"bold\",\"fontFamily\":\"Verdana\",\"fontSize\":\"24pt\",\"textDecoration\":\"underline\"}}],\"horizontalTextAlignment\":\"center\"}]}}]}}}",
+          "filters": "[]",
+          "height": 114.57,
+          "width": 1280.00,
+          "x": 0.00,
+          "y": 0.00,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"5f20771ca00359301e50\",\"layouts\":[{\"id\":0,\"position\":{\"x\":886.9135802469136,\"y\":175.80246913580248,\"z\":5000,\"width\":267.65432098765433,\"height\":150.12345679012347,\"tabOrder\":5000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"DIMENSION_CARGA_AEROPUERTOS.TOTAL CARGA INTERNACIONAL TM\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"DIMENSION_CARGA_AEROPUERTOS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"TOTAL CARGA INTERNACIONAL TM\"},\"Name\":\"DIMENSION_CARGA_AEROPUERTOS.TOTAL CARGA INTERNACIONAL TM\",\"NativeReferenceName\":\"TOTAL CARGA INTERNACIONAL TM\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"TOTAL CARGA INTERNACIONAL TM\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"labels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}],\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}]},\"vcObjects\":{\"background\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#9ECAD6'\"}}}}}}}]}}}",
+          "filters": "[]",
+          "height": 150.12,
+          "width": 267.65,
+          "x": 886.91,
+          "y": 175.80,
+          "z": 5000.00
+        },
+        {
+          "config": "{\"name\":\"91fc8060138d662d227d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":360.4938271604938,\"z\":7000,\"width\":483.95061728395063,\"height\":320,\"tabOrder\":7000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DIMENSION_CARGA_AEROPUERTOS.AEROPUERTO\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"DIMENSION_CARGA_AEROPUERTOS\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"AEROPUERTO\"},\"Name\":\"DIMENSION_CARGA_AEROPUERTOS.AEROPUERTO\",\"NativeReferenceName\":\"AEROPUERTO\"}]},\"expansionStates\":[{\"roles\":[\"Values\"],\"levels\":[{\"queryRefs\":[\"DIMENSION_CARGA_AEROPUERTOS.AEROPUERTO\"],\"isCollapsed\":true,\"isPinned\":true}],\"root\":{\"identityValues\":null}}],\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Basic'\"}}}}}],\"general\":[{\"properties\":{}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 320.00,
+          "width": 483.95,
+          "x": 0.00,
+          "y": 360.49,
+          "z": 7000.00
+        },
+        {
+          "config": "{\"name\":\"af42177f3052b4dbe437\",\"layouts\":[{\"id\":0,\"position\":{\"x\":516.5432098765432,\"y\":360.4938271604938,\"z\":6000,\"width\":740.7407407407408,\"height\":320,\"tabOrder\":6000}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Y\":[{\"queryRef\":\"DIMENSION_CARGA_AEROPUERTOS.TOTAL CARGA NACIONAL TM\"},{\"queryRef\":\"DIMENSION_CARGA_AEROPUERTOS.TOTAL CARGA INTERNACIONAL TM\"}],\"Category\":[{\"queryRef\":\"DIMENSION_CARGA_AEROPUERTOS.AEROPUERTO\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"DIMENSION_CARGA_AEROPUERTOS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"TOTAL CARGA NACIONAL TM\"},\"Name\":\"DIMENSION_CARGA_AEROPUERTOS.TOTAL CARGA NACIONAL TM\",\"NativeReferenceName\":\"TOTAL CARGA NACIONAL TM\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"TOTAL CARGA INTERNACIONAL TM\"},\"Name\":\"DIMENSION_CARGA_AEROPUERTOS.TOTAL CARGA INTERNACIONAL TM\",\"NativeReferenceName\":\"TOTAL CARGA INTERNACIONAL TM\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"AEROPUERTO\"},\"Name\":\"DIMENSION_CARGA_AEROPUERTOS.AEROPUERTO\",\"NativeReferenceName\":\"AEROPUERTO\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"TOTAL CARGA NACIONAL TM\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"dataPoint\":[{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B9375D'\"}}}}}},\"selector\":{\"metadata\":\"DIMENSION_CARGA_AEROPUERTOS.TOTAL CARGA NACIONAL TM\"}},{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#9ECAD6'\"}}}}}},\"selector\":{\"metadata\":\"DIMENSION_CARGA_AEROPUERTOS.TOTAL CARGA INTERNACIONAL TM\"}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'CARGA TOTAL NACIONAL E INTERNACIONAL POR TM'\"}}},\"alignment\":{\"expr\":{\"Literal\":{\"Value\":\"'center'\"}}},\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"17D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 320.00,
+          "width": 740.74,
+          "x": 516.54,
+          "y": 360.49,
+          "z": 6000.00
+        },
+        {
+          "config": "{\"name\":\"be40960008ab1db53206\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":175.80246913580248,\"z\":8000,\"width\":268.641975308642,\"height\":150.12345679012347,\"tabOrder\":8000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DIMENSION_CARGA_AEROPUERTOS.AÑO\",\"active\":true},{\"queryRef\":\"DIMENSION_CARGA_AEROPUERTOS.MES\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"DIMENSION_CARGA_AEROPUERTOS\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"AÑO\"},\"Name\":\"DIMENSION_CARGA_AEROPUERTOS.AÑO\",\"NativeReferenceName\":\"AÑO\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"MES\"},\"Name\":\"DIMENSION_CARGA_AEROPUERTOS.MES\",\"NativeReferenceName\":\"MES\"}]},\"expansionStates\":[{\"roles\":[\"Values\"],\"levels\":[{\"queryRefs\":[\"DIMENSION_CARGA_AEROPUERTOS.AÑO\"],\"isCollapsed\":true,\"identityKeys\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DIMENSION_CARGA_AEROPUERTOS\"}},\"Property\":\"AÑO\"}}],\"isPinned\":true},{\"queryRefs\":[\"DIMENSION_CARGA_AEROPUERTOS.MES\"],\"isCollapsed\":true,\"isPinned\":true}],\"root\":{\"identityValues\":null}}],\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Basic'\"}}}}}],\"general\":[{\"properties\":{\"filter\":{\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"DIMENSION_CARGA_AEROPUERTOS\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"AÑO\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"2025L\"}}]]}}}]}}}}]},\"cachedFilterDisplayItems\":[{\"id\":{\"scopeId\":{\"Comparison\":{\"ComparisonKind\":0,\"Left\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DIMENSION_CARGA_AEROPUERTOS\"}},\"Property\":\"AÑO\"}},\"Right\":{\"Literal\":{\"Value\":\"2025L\"}}}}},\"displayName\":\"2025\"}]}}",
+          "filters": "[]",
+          "height": 150.12,
+          "width": 268.64,
+          "x": 0.00,
+          "y": 175.80,
+          "z": 8000.00
+        },
+        {
+          "config": "{\"name\":\"e5ef41c90e097300d27c\",\"layouts\":[{\"id\":0,\"position\":{\"x\":567.9012345679013,\"y\":175.80246913580248,\"z\":4000,\"width\":267.65432098765433,\"height\":150.12345679012347,\"tabOrder\":4000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"DIMENSION_CARGA_AEROPUERTOS.TOTAL CARGA NACIONAL TM\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"DIMENSION_CARGA_AEROPUERTOS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"TOTAL CARGA NACIONAL TM\"},\"Name\":\"DIMENSION_CARGA_AEROPUERTOS.TOTAL CARGA NACIONAL TM\",\"NativeReferenceName\":\"TOTAL CARGA NACIONAL TM\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"TOTAL CARGA NACIONAL TM\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"labels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}],\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}]},\"vcObjects\":{\"background\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B9375D'\"}}}}}}}]}}}",
+          "filters": "[]",
+          "height": 150.12,
+          "width": 267.65,
+          "x": 567.90,
+          "y": 175.80,
+          "z": 4000.00
+        },
+        {
+          "config": "{\"name\":\"ed88e70092dd14615075\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"width\":100,\"height\":40,\"z\":8001}}],\"singleVisual\":{\"visualType\":\"actionButton\",\"drillFilterOtherVisuals\":true,\"objects\":{\"icon\":[{\"properties\":{\"shapeType\":{\"expr\":{\"Literal\":{\"Value\":\"'back'\"}}}},\"selector\":{\"id\":\"default\"}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'Back'\"}}}}}]}},\"howCreated\":\"InsertVisualButton\"}",
+          "filters": "[]",
+          "height": 40.00,
+          "width": 100.00,
+          "x": 0.00,
+          "y": 0.00,
+          "z": 8001.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{\"objects\":{\"background\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}],\"outspace\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.1}}}}}}}]}}",
+      "displayName": "DASHBOARD INFRAESTRUCTURAS",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "da06125bb20bcecc823e",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"0e1c0c9f6e53742862ed\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":17.50759878419453,\"z\":6000,\"width\":594.2857142857143,\"height\":702.2492401215806,\"tabOrder\":6000}}],\"singleVisual\":{\"visualType\":\"filledMap\",\"projections\":{\"Category\":[{\"queryRef\":\"Hoja1.DEPARTAMENTO\",\"active\":true},{\"queryRef\":\"Hoja1.PAIS\"}],\"Y\":[{\"queryRef\":\"Avg(Hoja1.LATITUD)\"}],\"X\":[{\"queryRef\":\"Avg(Hoja1.LONGITUD)\"}],\"Series\":[{\"queryRef\":\"Hoja1.TIPO_INFRAESTRUCTURA\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"ANALISIS\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"DEPARTAMENTO\"},\"Name\":\"Hoja1.DEPARTAMENTO\",\"NativeReferenceName\":\"DEPARTAMENTO\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"LATITUD\"}},\"Function\":1},\"Name\":\"Avg(Hoja1.LATITUD)\",\"NativeReferenceName\":\"Promedio de LATITUD\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"LONGITUD\"}},\"Function\":1},\"Name\":\"Avg(Hoja1.LONGITUD)\",\"NativeReferenceName\":\"Promedio de LONGITUD\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"TIPO_INFRAESTRUCTURA\"},\"Name\":\"Hoja1.TIPO_INFRAESTRUCTURA\",\"NativeReferenceName\":\"TIPO_INFRAESTRUCTURA\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"PAIS\"},\"Name\":\"Hoja1.PAIS\",\"NativeReferenceName\":\"PAIS\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"mapControls\":[{\"properties\":{}}],\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"dataPoint\":[{\"properties\":{\"fillRule\":{\"linearGradient2\":{\"min\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'minColor'\"}}}},\"max\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'maxColor'\"}}}},\"nullColoringStrategy\":{\"strategy\":{\"expr\":{\"Literal\":{\"Value\":\"'asZero'\"}}}}}}}},{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#113F67'\"}}}}}},\"selector\":{\"data\":[{\"scopeId\":{\"Comparison\":{\"ComparisonKind\":0,\"Left\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"ANALISIS\"}},\"Property\":\"TIPO_INFRAESTRUCTURA\"}},\"Right\":{\"Literal\":{\"Value\":\"'Aeródromo'\"}}}}}]}},{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#FFCC00'\"}}}}}},\"selector\":{\"data\":[{\"scopeId\":{\"Comparison\":{\"ComparisonKind\":0,\"Left\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"ANALISIS\"}},\"Property\":\"TIPO_INFRAESTRUCTURA\"}},\"Right\":{\"Literal\":{\"Value\":\"'Aeropuerto'\"}}}}}]}},{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B9375D'\"}}}}}},\"selector\":{\"data\":[{\"scopeId\":{\"Comparison\":{\"ComparisonKind\":0,\"Left\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"ANALISIS\"}},\"Property\":\"TIPO_INFRAESTRUCTURA\"}},\"Right\":{\"Literal\":{\"Value\":\"'Aeropuerto Internacional'\"}}}}}]}},{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#689B8A'\"}}}}}},\"selector\":{\"data\":[{\"scopeId\":{\"Comparison\":{\"ComparisonKind\":0,\"Left\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"ANALISIS\"}},\"Property\":\"TIPO_INFRAESTRUCTURA\"}},\"Right\":{\"Literal\":{\"Value\":\"'Helipuerto'\"}}}}}]}}],\"mapStyles\":[{\"properties\":{\"mapTheme\":{\"expr\":{\"Literal\":{\"Value\":\"'road'\"}}}}}],\"legend\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'PRINCIPALES INFRAESTRUCTURAS POR DEPARTAMENTO'\"}}},\"alignment\":{\"expr\":{\"Literal\":{\"Value\":\"'center'\"}}},\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"underline\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 702.25,
+          "width": 594.29,
+          "x": 0.00,
+          "y": 17.51,
+          "z": 6000.00
+        },
+        {
+          "config": "{\"name\":\"128ca8823ae28f0e4034\",\"layouts\":[{\"id\":0,\"position\":{\"x\":897.7507598784194,\"y\":0,\"z\":4000,\"width\":224.6808510638298,\"height\":103.10030395136779,\"tabOrder\":4000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Hoja1.TotalAeropuertos Internacionales\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"ANALISIS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"TotalAeropuertos Internacionales\"},\"Name\":\"Hoja1.TotalAeropuertos Internacionales\",\"NativeReferenceName\":\"TotalAeropuertos Internacionales\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"TotalAeropuertos Internacionales\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"labels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}],\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}]},\"vcObjects\":{\"background\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B9375D'\"}}}}}}}]}}}",
+          "filters": "[]",
+          "height": 103.10,
+          "width": 224.68,
+          "x": 897.75,
+          "y": 0.00,
+          "z": 4000.00
+        },
+        {
+          "config": "{\"name\":\"37bc006f6633e0bb788e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1129.240121580547,\"y\":0,\"z\":5000,\"width\":137.14285714285714,\"height\":103.10030395136779,\"tabOrder\":5000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Hoja1.TotalHelipuertos\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"ANALISIS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"TotalHelipuertos\"},\"Name\":\"Hoja1.TotalHelipuertos\",\"NativeReferenceName\":\"TotalHelipuertos\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"TotalHelipuertos\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"labels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}],\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}]},\"vcObjects\":{\"background\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#689B8A'\"}}}}}}}],\"visualHeader\":[{\"properties\":{\"border\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}}}}]}}}",
+          "filters": "[]",
+          "height": 103.10,
+          "width": 137.14,
+          "x": 1129.24,
+          "y": 0.00,
+          "z": 5000.00
+        },
+        {
+          "config": "{\"name\":\"848da80c438ddc2d05d4\",\"layouts\":[{\"id\":0,\"position\":{\"x\":753.7993920972644,\"y\":0,\"z\":3000,\"width\":137.14285714285714,\"height\":103.10030395136779,\"tabOrder\":3000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Hoja1.TotalAeropuertos\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"ANALISIS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"TotalAeropuertos\"},\"Name\":\"Hoja1.TotalAeropuertos\",\"NativeReferenceName\":\"TotalAeropuertos\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"TotalAeropuertos\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"labels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}],\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}]},\"vcObjects\":{\"background\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#FFCC00'\"}}}}}}}]}}}",
+          "filters": "[]",
+          "height": 103.10,
+          "width": 137.14,
+          "x": 753.80,
+          "y": 0.00,
+          "z": 3000.00
+        },
+        {
+          "config": "{\"name\":\"a475b015a3e8d56411d9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":609.8480243161094,\"y\":111.85410334346506,\"z\":0,\"width\":656.5349544072949,\"height\":299.5744680851064,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Series\":[{\"queryRef\":\"Hoja1.TIPO_INFRAESTRUCTURA\"}],\"Category\":[{\"queryRef\":\"Hoja1.DEPARTAMENTO\",\"active\":true}],\"Y\":[{\"queryRef\":\"Hoja1.Infraestructuras por Depto\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"ANALISIS\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"TIPO_INFRAESTRUCTURA\"},\"Name\":\"Hoja1.TIPO_INFRAESTRUCTURA\",\"NativeReferenceName\":\"TIPO_INFRAESTRUCTURA\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"DEPARTAMENTO\"},\"Name\":\"Hoja1.DEPARTAMENTO\",\"NativeReferenceName\":\"Recuento de DEPARTAMENTO\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"Infraestructuras por Depto\"},\"Name\":\"Hoja1.Infraestructuras por Depto\",\"NativeReferenceName\":\"Infraestructuras por Depto\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"Infraestructuras por Depto\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"valueAxis\":[{\"properties\":{\"showAxisTitle\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"categoryAxis\":[{\"properties\":{\"showAxisTitle\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"dataPoint\":[{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#113F67'\"}}}}}},\"selector\":{\"data\":[{\"scopeId\":{\"Comparison\":{\"ComparisonKind\":0,\"Left\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"ANALISIS\"}},\"Property\":\"TIPO_INFRAESTRUCTURA\"}},\"Right\":{\"Literal\":{\"Value\":\"'Aeródromo'\"}}}}}]}},{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#FFCC00'\"}}}}}},\"selector\":{\"data\":[{\"scopeId\":{\"Comparison\":{\"ComparisonKind\":0,\"Left\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"ANALISIS\"}},\"Property\":\"TIPO_INFRAESTRUCTURA\"}},\"Right\":{\"Literal\":{\"Value\":\"'Aeropuerto'\"}}}}}]}},{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B9375D'\"}}}}}},\"selector\":{\"data\":[{\"scopeId\":{\"Comparison\":{\"ComparisonKind\":0,\"Left\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"ANALISIS\"}},\"Property\":\"TIPO_INFRAESTRUCTURA\"}},\"Right\":{\"Literal\":{\"Value\":\"'Aeropuerto Internacional'\"}}}}}]}},{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#689B8A'\"}}}}}},\"selector\":{\"data\":[{\"scopeId\":{\"Comparison\":{\"ComparisonKind\":0,\"Left\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"ANALISIS\"}},\"Property\":\"TIPO_INFRAESTRUCTURA\"}},\"Right\":{\"Literal\":{\"Value\":\"'Helipuerto'\"}}}}}]}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'TIPO DE INFRAESTRUCTURA POR DEPARTAMENTO'\"}}},\"alignment\":{\"expr\":{\"Literal\":{\"Value\":\"'center'\"}}},\"underline\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"heading\":{\"expr\":{\"Literal\":{\"Value\":\"'Heading3'\"}}}}}],\"subTitle\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"background\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}]}}}",
+          "filters": "[]",
+          "height": 299.57,
+          "width": 656.53,
+          "x": 609.85,
+          "y": 111.85,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"f9d1dc18c7715ab172f7\",\"layouts\":[{\"id\":0,\"position\":{\"x\":609.8480243161094,\"y\":0,\"z\":2000,\"width\":137.14285714285714,\"height\":103.10030395136779,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Hoja1.TotalAerodromos\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"ANALISIS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"TotalAerodromos\"},\"Name\":\"Hoja1.TotalAerodromos\",\"NativeReferenceName\":\"TotalAerodromos\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"TotalAerodromos\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"labels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}],\"wordWrap\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}}}}]},\"vcObjects\":{\"visualHeader\":[{\"properties\":{\"border\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}}}}],\"background\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#113F67'\"}}}}}}}]}}}",
+          "filters": "[]",
+          "height": 103.10,
+          "width": 137.14,
+          "x": 609.85,
+          "y": 0.00,
+          "z": 2000.00
+        },
+        {
+          "config": "{\"name\":\"fb15bd4a769c83f1ce5d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":609.8480243161094,\"y\":420.1823708206687,\"z\":1000,\"width\":656.5349544072949,\"height\":299.5744680851064,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"ANALISIS.DEPARTAMENTO\"},{\"queryRef\":\"Hoja1.LABEL\"},{\"queryRef\":\"Hoja1.ADMINISTRADOR\"},{\"queryRef\":\"Hoja1.TITULARIDAD\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"ANALISIS\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"ADMINISTRADOR\"},\"Name\":\"Hoja1.ADMINISTRADOR\",\"NativeReferenceName\":\"ADMINISTRADOR\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"TITULARIDAD\"},\"Name\":\"Hoja1.TITULARIDAD\",\"NativeReferenceName\":\"TITULARIDAD\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"NOMBRE\"},\"Name\":\"Hoja1.LABEL\",\"NativeReferenceName\":\"NOMBRE\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"DEPARTAMENTO\"},\"Name\":\"ANALISIS.DEPARTAMENTO\",\"NativeReferenceName\":\"DEPARTAMENTO\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"NOMBRE\"}}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"stylePreset\":[{\"properties\":{\"name\":{\"expr\":{\"Literal\":{\"Value\":\"'BoldHeader'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 299.57,
+          "width": 656.53,
+          "x": 609.85,
+          "y": 420.18,
+          "z": 1000.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

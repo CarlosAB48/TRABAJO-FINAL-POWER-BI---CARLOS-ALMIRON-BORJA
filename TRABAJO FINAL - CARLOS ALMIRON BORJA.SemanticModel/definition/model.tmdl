@@ -1,0 +1,23 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DiccionarioDatos","Concepto-Definicin-Ejemploreal-Infraestructurayservicios (1)","ESTADO","ANALISIS","CARGA LAP","CARGA AAP, ADP","CARGA CORPAC","TIPO VUELO AAP, ADP","TIPO PASAJEROS CORPAC","TIPO DE VUELO LAP","TIPO PASAJERO LAP","DIMENSION_CARGA_AEROPUERTOS","DIMENSION_TIPO_VUELO_AEROPUERTOS","DIMENSION_TIPO_PASAJERO_AEROPUERTOS"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.145.1602.0 (25.07)+10647c9fa319b5e39936cdb21328038c371d1fe4
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table ANALISIS
+ref table DIMENSION_CARGA_AEROPUERTOS
+ref table DIMENSION_TIPO_VUELO_AEROPUERTOS
+ref table DIMENSION_TIPO_PASAJERO_AEROPUERTOS
+
+ref cultureInfo es-ES
+

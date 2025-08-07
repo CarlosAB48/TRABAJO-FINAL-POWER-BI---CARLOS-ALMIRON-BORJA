@@ -1,0 +1,116 @@
+table DIMENSION_CARGA_AEROPUERTOS
+	lineageTag: 25ac871f-7e6d-432c-b0d1-5b4320f761a3
+
+	measure 'TOTAL CARGA TONELADA METRICA' = SUM(DIMENSION_CARGA_AEROPUERTOS[CARGA TOTAL (TM)])
+		lineageTag: e4efc3eb-18ee-4842-8619-6f248a1c1eca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL CARGA NACIONAL TM' = ```
+			
+			CALCULATE(
+			    SUM('DIMENSION_CARGA_AEROPUERTOS'[CARGA TOTAL (TM)]),
+			    FILTER(
+			        'DIMENSION_CARGA_AEROPUERTOS',
+			        CONTAINSSTRING('DIMENSION_CARGA_AEROPUERTOS'[TIPO CARGA], "CARGA NACIONAL") 
+			        || CONTAINSSTRING('DIMENSION_CARGA_AEROPUERTOS'[TIPO CARGA], "NACIONAL")
+			    )
+			)
+			```
+		lineageTag: 6f811aa8-5e65-43ed-98d7-49722d7d716d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL CARGA INTERNACIONAL TM' = ```
+			
+			CALCULATE(
+			    SUM('DIMENSION_CARGA_AEROPUERTOS'[CARGA TOTAL (TM)]),
+			    FILTER(
+			        'DIMENSION_CARGA_AEROPUERTOS',
+			        CONTAINSSTRING('DIMENSION_CARGA_AEROPUERTOS'[TIPO CARGA], "CARGA INTERNACIONAL") 
+			        || CONTAINSSTRING('DIMENSION_CARGA_AEROPUERTOS'[TIPO CARGA], "INTERNACIONAL")
+			    )
+			)
+			```
+		lineageTag: 6e61c49e-2692-4543-a36a-e9a2bd8d11e6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AÑO
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b12f083-ac40-44c4-87fa-69a3d3c355b3
+		summarizeBy: sum
+		sourceColumn: AÑO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 302fdc8f-4087-47f4-bcbf-dc87b2776400
+		summarizeBy: sum
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ENTIDAD PRESTADORA'
+		dataType: string
+		lineageTag: 485cb6e1-c73b-46a8-847f-30697e589249
+		summarizeBy: none
+		sourceColumn: ENTIDAD PRESTADORA
+
+		annotation SummarizationSetBy = Automatic
+
+	column AEROPUERTO
+		dataType: string
+		lineageTag: 91aa7ad4-4a76-4f3c-9ef0-771620e9e0c2
+		summarizeBy: none
+		sourceColumn: AEROPUERTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO CARGA'
+		dataType: string
+		lineageTag: 62c47468-0afc-437e-979d-7c8c877fb2a2
+		summarizeBy: none
+		sourceColumn: TIPO CARGA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CARGA TOTAL (TM)'
+		dataType: double
+		lineageTag: 4d28cd7b-4f95-4348-9974-2a842d8c26d0
+		summarizeBy: sum
+		sourceColumn: CARGA TOTAL (TM)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'ID AERODROMO'
+		dataType: double
+		formatString: 0
+		lineageTag: f8bdcbc0-1976-408b-b1f1-5282e79656d2
+		summarizeBy: none
+		sourceColumn: ID AERODROMO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIMENSION_CARGA_AEROPUERTOS = m
+		mode: import
+		source =
+				let
+				    Origen = Table.Combine({#"CARGA LAP", #"CARGA AAP, ADP", #"CARGA CORPAC"}),
+				    #"Columna condicional agregada" = Table.AddColumn(Origen, "ID AERODROMO", each if Text.Contains([AEROPUERTO], "CARLOS MARTINEZ") then 112 else if Text.Contains([AEROPUERTO], "VICTOR MONTES") then 106 else if Text.Contains([AEROPUERTO], "CARLOS CIRIANI") then 105 else if Text.Contains([AEROPUERTO], "DAVID ARMANDO") then 89 else if Text.Contains([AEROPUERTO], "PISCO") then 82 else if Text.Contains([AEROPUERTO], "INCA MANCO") then 48 else if Text.Contains([AEROPUERTO], "JORGE CHAVEZ") then 46 else if Text.Contains([AEROPUERTO], "FRANCISCO SECADA") then 42 else if Text.Contains([AEROPUERTO], "ALEJANDRO VELAZCO") then 25 else if Text.Contains([AEROPUERTO], "JOSE ABELARDO") then 18 else if Text.Contains([AEROPUERTO], "ALFREDO RODR") then 4 else null),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columna condicional agregada",{{"ID AERODROMO", Int64.Type}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado",null,0,Replacer.ReplaceValue,{"ID AERODROMO"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Valor reemplazado", each ([AEROPUERTO] = "AEROPUERTO INTERNACIONAL CORONEL FAP CARLOS CIRIANI SANTA ROSA" or [AEROPUERTO] = "AEROPUERTO INTERNACIONAL DE PUERTO MALDONADO" or [AEROPUERTO] = "AEROPUERTO INTERNACIONAL INCA MANCO CÁPAC" or [AEROPUERTO] = "AEROPUERTO INTERNACIONAL JORGE CHAVEZ" or [AEROPUERTO] = "AEROPUERTO INTERNACIONAL RODRIGUEZ BALLÓN")),
+				    #"Filas superiores quitadas" = Table.Skip(#"Filas filtradas",1)
+				in
+				    #"Filas superiores quitadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

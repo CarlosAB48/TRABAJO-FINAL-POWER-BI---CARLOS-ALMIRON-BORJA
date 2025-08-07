@@ -1,0 +1,73 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 496,
+            "y": 0
+          },
+          "nodeIndex": "ANALISIS",
+          "nodeLineageTag": "a1d385a6-c89e-449c-835d-db5e88aed999",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 322
+          },
+          "nodeIndex": "DIMENSION_CARGA_AEROPUERTOS",
+          "nodeLineageTag": "25ac871f-7e6d-432c-b0d1-5b4320f761a3",
+          "size": {
+            "height": 224,
+            "width": 340
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 885,
+            "y": 323
+          },
+          "nodeIndex": "DIMENSION_TIPO_VUELO_AEROPUERTOS",
+          "nodeLineageTag": "3b6d0620-1f6f-4879-b360-43638fb72334",
+          "size": {
+            "height": 224,
+            "width": 348
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 432,
+            "y": 415
+          },
+          "nodeIndex": "DIMENSION_TIPO_PASAJERO_AEROPUERTOS",
+          "size": {
+            "height": 224,
+            "width": 361
+          },
+          "zIndex": 2
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

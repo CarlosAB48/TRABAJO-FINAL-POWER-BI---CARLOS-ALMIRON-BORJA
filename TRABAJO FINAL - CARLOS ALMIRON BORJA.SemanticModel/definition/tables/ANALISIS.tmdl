@@ -1,0 +1,228 @@
+table ANALISIS
+	lineageTag: a1d385a6-c89e-449c-835d-db5e88aed999
+
+	measure TotalInfraestructuras = ```
+			COUNTROWS('ANALISIS')
+			
+			```
+		formatString: 0
+		lineageTag: b41f0829-a368-4dfc-982f-e5e35bb0149d
+
+	measure TotalAeropuertos =
+			
+			CALCULATE(
+			    COUNTROWS('ANALISIS'),
+			    'ANALISIS'[TIPO_INFRAESTRUCTURA] IN { "Aeropuerto"}
+			)
+		formatString: 0
+		lineageTag: c0513ca1-937a-47e5-b4d7-e6e09ad1e582
+
+	measure TotalAerodromos =
+			
+			CALCULATE(
+			    COUNTROWS('ANALISIS'),
+			    'ANALISIS'[TIPO_INFRAESTRUCTURA] = "Aeródromo"
+			)
+		formatString: 0
+		lineageTag: b762e5ae-d979-4458-8724-a2d905011f2a
+
+	measure TotalHelipuertos =
+			
+			CALCULATE(
+			    COUNTROWS('ANALISIS'),
+			    'ANALISIS'[TIPO_INFRAESTRUCTURA] = "Helipuerto"
+			)
+		formatString: 0
+		lineageTag: b2aa0e22-f94e-4452-aa55-33c5317ffa04
+
+	measure 'Infraestructuras por Depto' =
+			
+			COUNTROWS('ANALISIS')
+		formatString: 0
+		lineageTag: 21d55ce3-15db-4f3e-9dc8-53e3e41d4a1a
+
+	measure 'TotalAeropuertos Internacionales' =
+			
+			CALCULATE(
+			    COUNTROWS('ANALISIS'),
+			    'ANALISIS'[TIPO_INFRAESTRUCTURA] = "Aeropuerto Internacional"
+			)
+		formatString: 0
+		lineageTag: 614faffc-153a-4e98-899e-9f4e917c6916
+
+	measure 'Ranking Aeropuertos Internacionales' =
+			
+			RANKX(
+			    FILTER('ANALISIS', 'ANALISIS'[TIPO_INFRAESTRUCTURA] = "Aeropuerto Internacional"),
+			    CALCULATE(COUNTROWS('ANALISIS')),
+			    ,
+			    DESC
+			)
+		formatString: 0
+		lineageTag: cf8e400d-9965-4ff3-b91d-c02fb6a5b304
+
+	column TIPO_INFRAESTRUCTURA
+		dataType: string
+		lineageTag: 60199448-dc97-4154-a90b-32055c12bbbf
+		summarizeBy: none
+		sourceColumn: TIPO_INFRAESTRUCTURA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_AERODROMO
+		dataType: int64
+		formatString: 0
+		lineageTag: 382a9a23-6511-4fd1-b8a2-5477ec9b874d
+		summarizeBy: none
+		sourceColumn: ID_AERODROMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEPARTAMENTO
+		dataType: string
+		lineageTag: 33a0cdc9-1e30-40af-a5ba-e40aa73d84cb
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: DEPARTAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROVINCIA
+		dataType: string
+		isHidden
+		lineageTag: 58c7d6ba-982c-418c-a841-a4d3eb67ec08
+		summarizeBy: none
+		sourceColumn: PROVINCIA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISTRITO
+		dataType: string
+		isHidden
+		lineageTag: b07f3d6f-ac84-4fb7-8106-cd967ebdb109
+		summarizeBy: none
+		sourceColumn: DISTRITO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column LUGAR
+		dataType: string
+		lineageTag: eb427463-d95d-4512-8c5b-bb8ed53182ca
+		summarizeBy: none
+		sourceColumn: LUGAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMBRE
+		dataType: string
+		lineageTag: b6a8f56e-84af-48cb-8074-e94ac8579abd
+		summarizeBy: none
+		sourceColumn: NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESCALA
+		dataType: string
+		isHidden
+		lineageTag: ad211386-07bb-4987-8eb7-6ad69edf0831
+		summarizeBy: none
+		sourceColumn: ESCALA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESTADO
+		dataType: string
+		isHidden
+		lineageTag: 9aeeb70f-a071-4d21-93d8-9f1ec6a4e7b1
+		summarizeBy: none
+		sourceColumn: ESTADO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADMINISTRADOR
+		dataType: string
+		lineageTag: 090c34e2-cf77-4422-b4e8-b16114143e66
+		summarizeBy: none
+		sourceColumn: ADMINISTRADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column JERARQUIA
+		dataType: string
+		isHidden
+		lineageTag: 0d613132-c453-4b44-bb9f-2f77e95da9b7
+		summarizeBy: none
+		sourceColumn: JERARQUIA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TITULARIDAD
+		dataType: string
+		lineageTag: 39dcd2c1-ad8f-461a-b450-8aa0f3410f8f
+		summarizeBy: none
+		sourceColumn: TITULARIDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column LATITUD
+		dataType: double
+		lineageTag: 5fe87e98-caf0-4ffd-9671-a753e13e7105
+		summarizeBy: sum
+		sourceColumn: LATITUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LONGITUD
+		dataType: double
+		lineageTag: bd9b8c47-1a64-4882-a72f-1e0e591e351c
+		summarizeBy: sum
+		sourceColumn: LONGITUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PAIS
+		dataType: string
+		lineageTag: e00b4258-60e6-4258-bbf2-8088564340e6
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: PAIS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ANALISIS = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("D:\CARLOS\CURSO DE POWER BI 2025\TRABAJO FINAL\Infraestructura_aeroportuaria_aerodromos_2022-2024.xlsx"), null, true),
+				    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"ID_AERODROMO", Int64.Type}, {"ID_DEPARTAMENTO", Int64.Type}, {"ID_PROVINCIA", Int64.Type}, {"ID_DISTRITO", Int64.Type}, {"DEPARTAMENTO", type text}, {"PROVINCIA", type text}, {"DISTRITO", type text}, {"NOMBRE", type text}, {"LABEL", type text}, {"TIPO_AERODROMO", type text}, {"CODIGO_AERODROMO", type text}, {"CODIGO_OACI", type text}, {"ESCALA", type text}, {"ESTADO", type text}, {"ADMINISTRADOR", type text}, {"JERARQUIA", type text}, {"TITULARIDAD", type text}, {"LATITUD", type number}, {"LONGITUD", type number}, {"ES_CONCES", Int64.Type}, {"FECHA_CORTE", Int64.Type}}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"TIPO_AERODROMO", "TIPO_INFRAESTRUCTURA"}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Columnas con nombre cambiado",{"ID_DEPARTAMENTO", "ID_PROVINCIA", "ID_DISTRITO", "CODIGO_AERODROMO", "CODIGO_OACI", "ES_CONCES", "FECHA_CORTE"}),
+				    #"Filas inferiores quitadas" = Table.RemoveLastN(#"Columnas quitadas",295),
+				    #"Filas inferiores quitadas1" = Table.RemoveLastN(#"Filas inferiores quitadas",2),
+				    #"Personalizada agregada" = Table.AddColumn(#"Filas inferiores quitadas1", "PAIS", each "PERU"),
+				    #"Columnas reordenadas" = Table.ReorderColumns(#"Personalizada agregada",{"ID_AERODROMO", "PAIS", "DEPARTAMENTO", "PROVINCIA", "DISTRITO", "NOMBRE", "LABEL", "TIPO_INFRAESTRUCTURA", "ESCALA", "ESTADO", "ADMINISTRADOR", "JERARQUIA", "TITULARIDAD", "LATITUD", "LONGITUD"}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Columnas reordenadas",{{"PAIS", type text}}),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Tipo cambiado1",{{"NOMBRE", "LUGAR"}, {"LABEL", "NOMBRE"}})
+				in
+				    #"Columnas con nombre cambiado1"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

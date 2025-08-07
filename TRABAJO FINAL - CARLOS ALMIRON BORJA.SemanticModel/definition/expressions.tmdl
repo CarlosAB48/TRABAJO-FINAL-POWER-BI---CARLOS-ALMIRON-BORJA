@@ -1,0 +1,157 @@
+expression DiccionarioDatos =
+		let
+		    Origen = Excel.Workbook(File.Contents("D:\CARLOS\CURSO DE POWER BI 2025\TRABAJO FINAL\Diccionario_Datos_aerodromos_2022-2024.xlsx"), null, true),
+		    DiccionarioDatos_Sheet = Origen{[Item="DiccionarioDatos",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(DiccionarioDatos_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Nombre del Dataset:", type text}, {"Aeródromos 2022 a 2024 [Ministerio de Transportes y Comunicaciones - MTC]", type text}, {"Column3", type text}, {"Column4", type any}, {"Column5", type text}, {"Column6", type text}, {"Column7", type any}, {"Column8", type any}, {"Column9", type any}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 9a99e7be-03b4-4239-ae3b-8484370cb5a5
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'Concepto-Definicin-Ejemploreal-Infraestructurayservicios (1)' =
+		let
+		    Origen = Csv.Document(File.Contents("C:\Users\Carlos\Downloads\Concepto-Definicin-Ejemploreal-Infraestructurayservicios (1).csv"),[Delimiter=",", Columns=4, Encoding=65001]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Column1", "CONCEPTO"}, {"Column2", "DEFINICION"}, {"Column3", "EJEMPLO REAL"}, {"Column4", "INFRAESTRUCTURA Y SERVICIOS"}}),
+		    #"Filas superiores quitadas" = Table.Skip(#"Columnas con nombre cambiado",1)
+		in
+		    #"Filas superiores quitadas"
+	lineageTag: 795172bd-2dda-486f-b141-492bf4b8dd8d
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression ESTADO =
+		let
+		    Origen = Excel.Workbook(File.Contents("D:\CARLOS\CURSO DE POWER BI 2025\TRABAJO FINAL\ESTADO.xlsx"), null, true),
+		    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"EstadoID", Int64.Type}, {"CodigoEstado", type text}, {"Estado", type text}, {"Departamento", type text}, {"Pais", type text}, {"RegionID", Int64.Type}, {"Region", type text}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: e52b0189-83ed-4576-83ca-5cbeafa67212
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'CARGA LAP' =
+		let
+		    Origen = Excel.Workbook(File.Contents("D:\CARLOS\CURSO DE POWER BI 2025\TRABAJO FINAL\TRAFICO CARGA LAP.xls"), null, true),
+		    #"PDE-REP-1" = Origen{[Name="PDE-REP-00098"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"PDE-REP-1", [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"ANIO", Int64.Type}, {"MES", Int64.Type}, {"ENTIDAD PRESTADORA", type text}, {"CONCESION", type text}, {"TIPO CARGA", type text}, {"CARGA TOTAL (TM)", type number}}),
+		    #"Personalizada agregada" = Table.AddColumn(#"Tipo cambiado", "AEROPUERTO", each "AEROPUERTO INTERNACIONAL JORGE CHAVEZ"),
+		    #"Columnas reordenadas" = Table.ReorderColumns(#"Personalizada agregada",{"ANIO", "MES", "ENTIDAD PRESTADORA", "CONCESION", "AEROPUERTO", "TIPO CARGA", "CARGA TOTAL (TM)"}),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Columnas reordenadas",{"CONCESION"}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas quitadas",{{"ANIO", "AÑO"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: 242e373c-5939-4666-b91d-89146a86f75f
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'CARGA AAP, ADP' =
+		let
+		    Origen = Excel.Workbook(File.Contents("D:\CARLOS\CURSO DE POWER BI 2025\TRABAJO FINAL\TRAFICO DE CARGA POR VUELO ADP Y AAP.xls"), null, true),
+		    #"PDE-REP-1" = Origen{[Name="PDE-REP-00112"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"PDE-REP-1", [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"ANIO", Int64.Type}, {"MES", Int64.Type}, {"ENTIDAD PRESTADORA", type text}, {"CONCESION", type text}, {"AEROPUERTO", type text}, {"TIPO CARGA", type text}, {"TOTAL CARGA (TM)", type number}}),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"CONCESION"}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas quitadas",{{"TOTAL CARGA (TM)", "CARGA TOTAL (TM)"}, {"ANIO", "AÑO"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: d8819e8b-82bd-4224-baa9-82f42715316d
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'CARGA CORPAC' =
+		let
+		    Origen = Excel.Workbook(File.Contents("D:\CARLOS\CURSO DE POWER BI 2025\TRABAJO FINAL\TRAFICO DE CARGA POR VUELO CORPAC.xls"), null, true),
+		    #"PDE-REP-1" = Origen{[Name="PDE-REP-00108"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"PDE-REP-1", [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"ANIO", Int64.Type}, {"MES", Int64.Type}, {"ENTIDAD PRESTADORA", type text}, {"CONCESION", type text}, {"AEROPUERTO", type text}, {"TIPO CARGA", type text}, {"TOTAL CARGA", type number}}),
+		    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado", each true),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Filas filtradas",{"CONCESION"}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas quitadas",{{"TOTAL CARGA", "CARGA TOTAL (TM)"}, {"ANIO", "AÑO"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: d8cc30ca-1202-4bcd-8fe2-d1153bbe870b
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'TIPO VUELO AAP, ADP' =
+		let
+		    Origen = Excel.Workbook(File.Contents("D:\CARLOS\CURSO DE POWER BI 2025\TRABAJO FINAL\TRAFICO DE PASAJEROS POR VUELO ADP Y AAP.xls"), null, true),
+		    #"PDE-REP-1" = Origen{[Name="PDE-REP-00115"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"PDE-REP-1", [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"ANIO", Int64.Type}, {"MES", Int64.Type}, {"ENTIDAD PRESTADORA", type text}, {"CONCESION", type text}, {"AEROPUERTO", type text}, {"TIPO VUELO", type text}, {"TOTAL PASAJEROS", Int64.Type}}),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"CONCESION"}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas quitadas",{{"ANIO", "AÑO"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: 8084177b-d0f1-47be-b677-e7c149f855a4
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'TIPO PASAJEROS CORPAC' =
+		let
+		    Origen = Excel.Workbook(File.Contents("D:\CARLOS\CURSO DE POWER BI 2025\TRABAJO FINAL\TRAFICO DE PASAJEROS POR VUELO CORPAC.xls"), null, true),
+		    #"PDE-REP-1" = Origen{[Name="PDE-REP-00110"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"PDE-REP-1", [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"ANIO", Int64.Type}, {"MES", Int64.Type}, {"ENTIDAD PRESTADORA", type text}, {"CONCESION", type text}, {"AEROPUERTO", type text}, {"TIPO PASAJERO", type text}, {"TOTAL PASAJEROS", Int64.Type}}),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"CONCESION"}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas quitadas",{{"ANIO", "AÑO"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: f311afdf-9b43-4496-ad49-318f405c7079
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'TIPO DE VUELO LAP' =
+		let
+		    Origen = Excel.Workbook(File.Contents("D:\CARLOS\CURSO DE POWER BI 2025\TRABAJO FINAL\TRAFICO DE PASAJEROS POR VUELO LAP.xls"), null, true),
+		    #"PDE-REP-1" = Origen{[Name="PDE-REP-00106"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"PDE-REP-1", [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"ANIO", Int64.Type}, {"MES", Int64.Type}, {"ENTIDAD PRESTADORA", type text}, {"CONCESION", type text}, {"TIPO VUELO", type text}, {"TIPO OPERACION", type text}, {"TOTAL PASAJEROS", Int64.Type}}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"CONCESION", "AEROPUERTO"}}),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Columnas con nombre cambiado",{"TIPO OPERACION"}),
+		    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Columnas quitadas",{{"ANIO", "AÑO"}})
+		in
+		    #"Columnas con nombre cambiado1"
+	lineageTag: 0b959f4e-a9ac-43d1-a3ca-773b4d9926ed
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'TIPO PASAJERO LAP' =
+		let
+		    Origen = Excel.Workbook(File.Contents("D:\CARLOS\CURSO DE POWER BI 2025\TRABAJO FINAL\TRAFICO POR PASAJEROS LAP.xls"), null, true),
+		    #"PDE-REP-1" = Origen{[Name="PDE-REP-00100"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(#"PDE-REP-1", [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"ANIO", Int64.Type}, {"MES", Int64.Type}, {"ENTIDAD PRESTADORA", type text}, {"CONCESION", type text}, {"TIPO PASAJERO", type text}, {"TOTAL PASAJEROS", Int64.Type}}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"CONCESION", "AEROPUERTO"}, {"ANIO", "AÑO"}})
+		in
+		    #"Columnas con nombre cambiado"
+	lineageTag: d0e4abe4-7a7e-47cb-88af-a3c444cc0d80
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

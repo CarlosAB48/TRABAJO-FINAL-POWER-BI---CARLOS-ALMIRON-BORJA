@@ -1,0 +1,94 @@
+table DIMENSION_TIPO_PASAJERO_AEROPUERTOS
+	lineageTag: 7486178c-72e2-463d-9f79-20e679df2685
+
+	measure TOTAL_PASAJEROS = SUM(DIMENSION_TIPO_PASAJERO_AEROPUERTOS[TOTAL PASAJEROS])
+		formatString: 0
+		lineageTag: ede0c74f-1b94-4a94-916b-79159c734675
+
+	measure 'TOTAL PASAJEROS NACIONAL' =
+			
+			CALCULATE(
+			    SUM('DIMENSION_TIPO_PASAJERO_AEROPUERTOS'[TOTAL PASAJEROS]),
+			    'DIMENSION_TIPO_PASAJERO_AEROPUERTOS'[TIPO PASAJERO] = "PASAJEROS NACIONAL"
+			)
+		formatString: 0
+		lineageTag: 37319afb-8b20-4a4e-93b7-344ac3e966b9
+
+	column AÑO
+		dataType: int64
+		formatString: 0
+		lineageTag: ed91e96b-853f-4b2c-99ff-bb89ff7a5bcb
+		summarizeBy: sum
+		sourceColumn: AÑO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b6170ed-a324-4b54-a88e-d19e519b1360
+		summarizeBy: sum
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ENTIDAD PRESTADORA'
+		dataType: string
+		lineageTag: 0943c4c1-d06c-484d-8847-30c42458974a
+		summarizeBy: none
+		sourceColumn: ENTIDAD PRESTADORA
+
+		annotation SummarizationSetBy = Automatic
+
+	column AEROPUERTO
+		dataType: string
+		lineageTag: edd11646-e2b6-494d-8e2b-fc64eee45bfd
+		summarizeBy: none
+		sourceColumn: AEROPUERTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO PASAJERO'
+		dataType: string
+		lineageTag: b74d16bf-402f-449e-8472-3a7dbda6b420
+		summarizeBy: none
+		sourceColumn: TIPO PASAJERO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TOTAL PASAJEROS'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b84e345-c71f-43e6-9cbe-c66810c6247f
+		summarizeBy: sum
+		sourceColumn: TOTAL PASAJEROS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID AERODROMO'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dbc0f34-ee45-4daa-9678-82950b305b7b
+		summarizeBy: none
+		sourceColumn: ID AERODROMO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIMENSION_TIPO_PASAJERO_AEROPUERTOS = m
+		mode: import
+		source =
+				let
+				    Origen = Table.Combine({#"TIPO PASAJEROS CORPAC", #"TIPO PASAJERO LAP"}),
+				    #"Valor reemplazado" = Table.ReplaceValue(Origen,"CUSCO","AEROPUERTO INTERNACIONAL ALEJANDRO VELAZCO ASTETE",Replacer.ReplaceText,{"AEROPUERTO"}),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Valor reemplazado", "ID AERODROMO", each if Text.Contains([AEROPUERTO], "CARLOS MARTINEZ") then 112 else if Text.Contains([AEROPUERTO], "VICTOR MONTES") then 106 else if Text.Contains([AEROPUERTO], "CARLOS CIRIANI") then 105 else if Text.Contains([AEROPUERTO], "DAVID ARMANDO") then 89 else if Text.Contains([AEROPUERTO], "PISCO") then 82 else if Text.Contains([AEROPUERTO], "INCA MANCO") then 48 else if Text.Contains([AEROPUERTO], "JORGE CHAVEZ") then 46 else if Text.Contains([AEROPUERTO], "FRANCISCO SECADA") then 42 else if Text.Contains([AEROPUERTO], "ALEJANDRO VELAZC") then 25 else if Text.Contains([AEROPUERTO], "JOSE ABELARDO") then 18 else if Text.Contains([AEROPUERTO], "ALFREDO RODR") then 4 else null),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columna condicional agregada",{{"ID AERODROMO", Int64.Type}}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Tipo cambiado",null,0,Replacer.ReplaceValue,{"ID AERODROMO"}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Valor reemplazado1",{{"ID AERODROMO", Int64.Type}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado1", each ([AEROPUERTO] = "AEROPUERTO INTERNACIONAL ALEJANDRO VELAZCO ASTETE"))
+				in
+				    #"Filas filtradas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
